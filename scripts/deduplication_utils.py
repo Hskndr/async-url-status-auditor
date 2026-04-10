@@ -80,10 +80,6 @@ def merge_records(group):
             if other_coord:
                 dist = haversine_distance(base_coord, other_coord)
                 if dist > 1.0:
-                    # If far apart, Michael requested to "handle separately"
-                    # We return the group without merging (requires special 
-                    # logic in apply, for now we return the 'best' one 
-                    # to avoid duplicates in the final result or mark them)
                     pass 
 
     # --- Data Merging Logic ---

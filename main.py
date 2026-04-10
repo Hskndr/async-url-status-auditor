@@ -75,7 +75,7 @@ async def run_validation_workflow():
         print(f"- Already valid/fixed: {len(df_already_ok)}")
         print(f"- To be re-processed: {len(df_to_process)}")
     else:
-        # Normal flow: Load the raw file from Michael
+        # Normal flow
         df = await load_data_to_dataframe(INPUT_FILE)
         if df is None or df.empty:
             print("No data found in source file.")
@@ -125,7 +125,7 @@ async def run_validation_workflow():
     # Save the full updated JSON
     df_final.to_json(OUTPUT_JSON, orient='records', indent=4)
     
-    # 6. Generate the "Non-200" CSV Report for Michael
+    # 6. Generate the "Non-200" CSV Report
     print("Generating reports...")
     errors_df = df_final[df_final['website_status'] != '200']
     
